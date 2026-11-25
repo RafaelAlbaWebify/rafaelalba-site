@@ -38,11 +38,10 @@ The broader GitHub portfolio is organized around:
 | [TRACE IAM Evidence](https://github.com/RafaelAlbaWebify/trace-iam-evidence) | Identity / Modern Workplace | Current maintained TRACE project |
 | [WATCH](https://github.com/RafaelAlbaWebify/watch-automation-control-hub) | Automation / Operations | Flagship candidate under active portfolio review |
 | [CustosOps](https://github.com/RafaelAlbaWebify/custosops) | Cybersecurity | Specialized supporting project |
-| [YTIS](https://github.com/RafaelAlbaWebify/ytis) | Applied AI | Specialized supporting project |
 | [DNS Audit Tool](https://github.com/RafaelAlbaWebify/dns-audit-tool) | Infrastructure | Supporting utility |
 | [Endpoint Support Checklist](https://github.com/RafaelAlbaWebify/endpoint-support-checklist-powershell) | Endpoint / Modern Workplace | Supporting utility |
 
-The archived `trace-ops` repository is development history only. The canonical TRACE repository is `trace-iam-evidence`.
+The canonical TRACE repository is `trace-iam-evidence`.
 
 ## Website project policy
 
