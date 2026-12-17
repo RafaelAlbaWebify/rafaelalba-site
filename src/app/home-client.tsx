@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef, FormEvent } from "react";
-import { motion, useInView, AnimatePresence, type Variants } from "framer-motion";
+import { useState, useEffect, FormEvent } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import {
   Mail,
   Github,
@@ -9,7 +9,6 @@ import {
   ExternalLink,
   
   Menu,
-  X,
   Shield,
   Server,
   FileText,
@@ -35,11 +34,8 @@ function Reveal({
   delay?: number;
   y?: number;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
   return (
     <motion.div
-      ref={ref}
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.85, ease: EASE_OUT, delay }}
@@ -59,11 +55,8 @@ function StaggerContainer({
   className?: string;
   stagger?: number;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
   return (
     <motion.div
-      ref={ref}
       initial={false}
       animate="visible"
       variants={{
@@ -276,7 +269,6 @@ const PRINCIPLES = [
 /* ═══════════════════ PAGE ═══════════════════ */
 
 export default function Home() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const contactEmail = "rafael@rafaelalba.com";
   const web3FormsAccessKey = "e0917076-7178-47eb-8861-c175d4682381";
@@ -293,13 +285,6 @@ export default function Home() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollTo = (href: string) => {
-    setMobileOpen(false);
-    if (!href.startsWith("#")) { window.location.assign(href); return; }
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
 
   const validateContactForm = () => {
     const name = formState.name.trim();
@@ -435,6 +420,7 @@ export default function Home() {
       {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
         <motion.nav
+          aria-label="Main navigation"
           initial={false}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: EASE_OUT }}
@@ -445,79 +431,40 @@ export default function Home() {
           }`}
         >
           <div className="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-20">
-            <button
-              onClick={() => scrollTo("#hero")}
+            <a href="#hero"
               className="group inline-flex items-center hover:opacity-85 transition-opacity"
-              aria-label="Rafael Alba - Operations Engineer"
+              aria-label="Rafael Alba — IT Operations & AI Implementation"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/rafael-logo.svg"
-                alt="Rafael Alba - Operations Engineer"
+                alt="Rafael Alba — IT Operations & AI Implementation"
                 className="block h-auto w-[12.75rem] sm:w-[15.25rem]"
               />
-            </button>
+            </a>
 
             {/* Desktop Nav */}
             <div className="hidden xl:flex items-center gap-4">
               {NAV_LINKS.map((link) => (
-                <button
-                  key={link.href}
-                  onClick={() => scrollTo(link.href)}
-                  className="nav-link"
-                >
-                  {link.label}
-                </button>
+                <a key={link.href} href={link.href} className="nav-link">{link.label}</a>
               ))}
-              <button
-  onClick={() => scrollTo("#experience")}
+              <a href="#experience"
   className="ml-4 inline-flex h-12 min-w-[10rem] items-center justify-center whitespace-nowrap bg-charcoal px-5 text-xs font-bold uppercase tracking-[0.12em] text-white hover:bg-black transition-all duration-300 btn-press"
 >
   View Experience
-</button>
+</a>
             </div>
 
-            {/* Mobile Toggle */}
-            <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="xl:hidden text-charcoal p-1"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            {/* Native disclosure also works without JavaScript. */}
+            <details className="xl:hidden mobile-nav">
+              <summary aria-label="Navigation menu" className="cursor-pointer p-2 text-charcoal"><Menu size={24} aria-hidden="true" /></summary>
+              <nav aria-label="Mobile navigation" className="mobile-nav-links">
+                {NAV_LINKS.map(link => <a key={link.href} href={link.href} onClick={e => { e.currentTarget.closest("details")?.removeAttribute("open"); }}>{link.label}</a>)}
+              </nav>
+            </details>
           </div>
         </motion.nav>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="mobile-overlay fixed inset-0 z-40 xl:hidden"
-            >
-              <div className="flex flex-col items-center justify-center h-full gap-8">
-                {NAV_LINKS.map((link, i) => (
-                  <motion.button
-                    key={link.href}
-                    initial={false}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ delay: 0.1 + i * 0.06, duration: 0.4 }}
-                    onClick={() => scrollTo(link.href)}
-                    className="text-white text-2xl font-serif font-light tracking-wide"
-                  >
-                    {link.label}
-                  </motion.button>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </header>
+            </header>
 
       <main id="main-content" className="flex-1">
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"ProfilePage",mainEntity:{"@type":"Person",name:"Rafael Alba",url:"https://rafaelalba.com/",jobTitle:"IT Operations & AI Implementation",sameAs:["https://github.com/RafaelAlbaWebify","https://www.linkedin.com/in/rafael-alba-tech/"]}})}} />
@@ -560,26 +507,24 @@ export default function Home() {
   Automation, Systems Integration, Security &amp; Governance
 </motion.p>
 
-              <p className="text-sm md:text-base leading-relaxed mb-3 max-w-lg">Bridging business needs and technology through reliable IT operations, practical automation and responsible AI implementation.</p>
-              <p className="text-sm mb-5">Based in Spain. International experience across Spain, Ireland and the United Kingdom.</p>
+              <p className="hero-description text-sm md:text-base leading-relaxed mb-3 max-w-lg">Bridging business needs and technology through reliable IT operations, practical automation and responsible AI implementation.</p>
+              <p className="hero-description text-sm mb-5">Based in Spain. International experience across Spain, Ireland and the United Kingdom.</p>
               {/* CTA */}
               <motion.div
                 initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 1.8, ease: EASE_OUT }}
               >
-                <button
-                  onClick={() => scrollTo("#projects")}
+                <a href="#projects"
                   className="btn-primary btn-press"
                 >
                   Explore my projects
-                </button>
-                <button
-                  onClick={() => scrollTo("/insights/")}
+                </a>
+                <a href="/insights/"
                   className="ml-4 mt-3 sm:mt-0 inline-flex items-center justify-center text-sm font-semibold text-charcoal underline underline-offset-4 hover:text-navy"
                 >
                   Read my insights
-                </button>
+                </a>
                 <a href="#contact" className="ml-4 inline-block mt-3 underline underline-offset-4 text-sm">Get in touch</a>
               </motion.div>
             </div>
@@ -592,14 +537,13 @@ export default function Home() {
             transition={{ delay: 2.4, duration: 1 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
           >
-            <button
-              onClick={() => scrollTo("#services")}
+            <a href="#services"
               className="flex flex-col items-center gap-2 text-charcoal/35 hover:text-charcoal/60 transition-colors"
               aria-label="Scroll to services"
             >
               <span className="scroll-indicator-line" />
               <ChevronDown size={18} strokeWidth={1.5} />
-            </button>
+            </a>
           </motion.div>
         </section>
 
