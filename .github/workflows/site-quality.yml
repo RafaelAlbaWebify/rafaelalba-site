@@ -35,6 +35,12 @@ jobs:
         with:
           name: dependency-audit
           path: dependency-audit.json
+      - name: Enforce security gate on committed lockfile
+        run: |
+          node - <<'NODE'
+          const v=require("./dependency-audit.json").metadata?.vulnerabilities;
+          if (!v || v.high || v.critical) process.exit(1);
+          NODE
 
   visual-smoke:
     runs-on: ubuntu-24.04
@@ -48,8 +54,8 @@ jobs:
       - run: npm run build -- --webpack
       - name: Install Playwright browser tooling
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install chromium
+          npm install --prefix "$RUNNER_TEMP/web-qa" --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@13.7.0
+          "$RUNNER_TEMP/web-qa/node_modules/.bin/playwright" install chromium
       - name: Capture desktop and mobile screenshots
         run: |
           mkdir -p screenshots
@@ -57,8 +63,15 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for i in 1 2 3 4 5; do curl -fsS http://localhost:4000/ >/dev/null && break || sleep 1; done
+          export NODE_PATH="$RUNNER_TEMP/web-qa/node_modules"
+          export WEB_QA_AXE=1
           node scripts/visual-qa.cjs
+          export CHROME_PATH="$(node -p 'require("playwright").chromium.executablePath()')"
+          LH="$RUNNER_TEMP/web-qa/node_modules/.bin/lighthouse"
+          "$LH" http://localhost:4000/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=screenshots/lighthouse-mobile.json --only-categories=performance,accessibility,best-practices,seo --quiet
+          "$LH" http://localhost:4000/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output-path=screenshots/lighthouse-desktop.json --only-categories=performance,accessibility,best-practices,seo --quiet
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: portfolio-screenshots
           path: screenshots/

@@ -23,10 +23,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rafaelalba.com"),
-  alternates: { canonical: "/" },
-  title: "Rafael Alba | IT Operations & Application Support Engineer",
+  
+  title: "Rafael Alba | IT Operations & AI Implementation",
   description:
-    "IT Operations and Application Support Engineer with 20+ years in enterprise IT, VMware infrastructure, Microsoft 365, critical manufacturing systems, PowerShell and Python.",
+    "IT operations, application support, automation and applied AI. Explore Rafael Alba’s technical projects and practical insights on reliable, secure technology implementation.",
   keywords: [
     "Rafael Alba",
     "Application Support Engineer",
@@ -46,15 +46,15 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Rafael Alba" }],
   openGraph: {
-    title: "Rafael Alba | IT Operations & Application Support Engineer",
+    title: "Rafael Alba | IT Operations & AI Implementation",
     description:
-      "20+ years in IT operations, application support, VMware infrastructure, Microsoft 365 and PowerShell/Python automation.",
+      "IT operations, application support, automation and applied AI.",
     url: "https://rafaelalba.com",
     siteName: "Rafael Alba",
     images: [{ url: "/images/hero-desktop-wide.png", alt: "Rafael Alba professional IT portfolio" }],
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: "Rafael Alba | IT Operations & Application Support Engineer", images: ["/images/hero-desktop-wide.png"] },
+  twitter: { card: "summary_large_image", title: "Rafael Alba | IT Operations & AI Implementation", images: ["/images/hero-desktop-wide.png"] },
 };
 
 export default function RootLayout({
