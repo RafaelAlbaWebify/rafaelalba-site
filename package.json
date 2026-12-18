@@ -3,11 +3,11 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack -p 3000",
-    "build": "next build",
+    "dev": "node scripts/prepare-hero.cjs && next dev --webpack -p 3000",
+    "build": "node scripts/prepare-hero.cjs && next build",
     "start": "npm run preview:static",
     "lint": "eslint .",
-    "export": "next build",
+    "export": "node scripts/prepare-hero.cjs && next build",
     "preview:static": "python -m http.server 4000 --directory out"
   },
   "dependencies": {

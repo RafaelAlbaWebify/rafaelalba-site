@@ -6,3 +6,7 @@ out/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Generated from retained source PNGs by prepare-hero.cjs
+/public/images/hero-desktop-wide.webp
+/public/images/hero-mobile-tall.webp

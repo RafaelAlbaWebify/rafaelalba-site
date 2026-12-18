@@ -566,7 +566,7 @@ html {
     display: block !important;
     width: 100% !important;
     height: clamp(220px, 35svh, 310px) !important;
-    background-image: url("/images/hero-mobile-tall.png") !important;
+    background-image: url("/images/hero-mobile-tall.webp") !important;
     background-size: cover !important;
     background-position: center 58% !important;
     background-repeat: no-repeat !important;

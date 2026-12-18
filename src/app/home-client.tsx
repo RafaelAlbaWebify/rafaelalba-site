@@ -473,10 +473,10 @@ export default function Home() {
           {/* Full-bleed hero background image with Ken Burns */}
           <div className="absolute inset-0">
 <picture className="hero-picture">
-  <source media="(max-width: 767px)" srcSet="/images/hero-mobile-tall.png" />
+  <source media="(max-width: 767px)" srcSet="/images/hero-mobile-tall.webp" />
   {/* eslint-disable-next-line @next/next/no-img-element */}
   <img
-    src="/images/hero-desktop-wide.png"
+    src="/images/hero-desktop-wide.webp"
     alt=""
     className="hero-image"
     fetchPriority="high"
@@ -672,7 +672,7 @@ export default function Home() {
                   className="grid md:grid-cols-12 gap-4 md:gap-8 py-10 border-b border-border-light last:border-b-0 group"
                 >
                   <div className="md:col-span-1">
-                    <span className="font-serif text-3xl font-semibold text-navy/20 group-hover:text-navy/40 transition-colors duration-300">
+                    <span className="font-serif text-3xl font-semibold text-navy/70 group-hover:text-navy transition-colors duration-300">
                       {p.num}
                     </span>
                   </div>
@@ -999,7 +999,7 @@ export default function Home() {
       {/* FOOTER */}
       <footer className="bg-charcoal py-8">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-white/40 text-xs tracking-wide">
+          <p className="text-white/70 text-xs tracking-wide">
             &copy; {new Date().getFullYear()} Rafael Alba &middot; IT Operations &amp; AI Implementation
           </p>
         </div>
