@@ -525,7 +525,7 @@ export default function Home() {
                 >
                   Read my insights
                 </a>
-                <a href="#contact" className="ml-4 inline-block mt-3 underline underline-offset-4 text-sm">Get in touch</a>
+                <a href="#contact" className="ml-4 inline-flex items-center min-h-11 mt-3 underline underline-offset-4 text-sm">Get in touch</a>
               </motion.div>
             </div>
           </div>

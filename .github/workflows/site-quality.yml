@@ -35,32 +35,6 @@ jobs:
         with:
           name: dependency-audit
           path: dependency-audit.json
-      - name: Prepare compatible dependency repair without changing repository
-        if: github.event_name == 'pull_request' && github.head_ref == 'web-001-professional-update'
-        run: |
-          cp package-lock.json "$RUNNER_TEMP/lock-before.json"
-          cp package.json "$RUNNER_TEMP/package-before.json"
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
-          npm audit --package-lock-only --json > repaired-audit.json || true
-          node - <<'NODE'
-          const fs = require("node:fs");
-          const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/lock-before.json","utf8"));
-          const after=require("./package-lock.json");
-          const changed={};
-          for(const [k,v] of Object.entries(after.packages)) if(JSON.stringify(v)!==JSON.stringify(before.packages[k])) changed[k]=v;
-          const removed=Object.keys(before.packages).filter(k=>!(k in after.packages));
-          const unchangedManifest=fs.readFileSync(process.env.RUNNER_TEMP+"/package-before.json","utf8")===fs.readFileSync("package.json","utf8");
-          console.log("REPAIR_DELTA="+JSON.stringify({changed,removed,unchangedManifest,summary:require("./repaired-audit.json").metadata?.vulnerabilities}));
-          NODE
-      - name: Preserve proposed repair for review
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'web-001-professional-update'
-        uses: actions/upload-artifact@v4
-        with:
-          name: dependency-repair-candidate
-          path: |
-            package.json
-            package-lock.json
-            repaired-audit.json
       - name: Enforce security gate on committed lockfile
         run: |
           node - <<'NODE'

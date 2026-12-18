@@ -72,13 +72,14 @@ async function capture(browser, name, viewport, baseUrl) {
     for (const [label, pathname] of [["home","/"],["insights","/insights/"]]) {
       await page.goto(new URL(pathname,baseUrl).href,{waitUntil:"networkidle"});
       await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
-      const result = await page.evaluate(async () => window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));
+      const result = await page.evaluate(async () => window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}}));
       fs.writeFileSync("screenshots/axe-"+name+"-"+label+".json", JSON.stringify(result,null,2));
       accessibility[label] = result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length}));
     }
   }
   console.log(name, JSON.stringify({ ...metrics, contactFormMocked: true, pageErrors: errors, accessibility }));
   await context.close();
+  assert(Object.values(accessibility).every(v => v.length === 0), `${name}: accessibility violations remain`);
   const nojs = await browser.newContext({viewport, javaScriptEnabled:false,serviceWorkers:"block"});
   await nojs.route("**/*", route => new URL(route.request().url()).origin === origin && ["GET","HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
   const staticPage = await nojs.newPage();
