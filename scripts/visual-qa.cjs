@@ -24,6 +24,24 @@ async function capture(browser, name, viewport, baseUrl) {
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.waitForTimeout(1200);
+  const icon = await page.locator('link[rel="icon"]').first().getAttribute("href");
+  assert(icon, "Missing site icon");
+  assert((await context.request.get(new URL(icon,baseUrl).href)).ok(), "Site icon HTTP failure");
+  const contactTarget = await page.getByRole("link",{name:"Get in touch",exact:true}).boundingBox();
+  assert(contactTarget && contactTarget.height >= 24, "Contact target too small");
+  const links = await page.locator("a[href]").evaluateAll(as => as.map(a=>a.getAttribute("href")));
+  const broken=[];
+  for(const href of new Set(links)) {
+    const u=new URL(href,baseUrl);
+    if(u.origin!==origin) continue;
+    if(u.pathname==="/" && u.hash) { if(!await page.evaluate(id=>!!document.getElementById(id),decodeURIComponent(u.hash.slice(1)))) broken.push(href); }
+    else if(!(await context.request.get(u.href)).ok()) broken.push(href);
+  }
+  assert.deepEqual(broken,[],"Broken internal links");
+  console.log(name+" INTERNAL_LINKS_ICON_TARGET=PASS "+JSON.stringify({targetHeight:contactTarget.height,links:links.length,icon}));
+  await page.keyboard.press("Tab");
+  assert(await page.evaluate(()=>document.activeElement?.tagName==="A"),"First keyboard focus must be a link");
+  console.log(name+" KEYBOARD_FIRST_FOCUS=PASS");
 
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < height; y += Math.round(viewport.height * 0.75)) {
