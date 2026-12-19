@@ -46,5 +46,5 @@ const fixture=(slug,releaseApproved)=>({slug,title:"Synthetic "+slug,description
  }
  }
  console.log("EDITORIAL_FIXTURES_PASS");
- }finally{if(browser)await browser.close();if(server)server.kill();fs.writeFileSync(registry,original);}
+ }finally{if(browser)await browser.close();if(server)server.kill();fs.writeFileSync(registry,original);execFileSync(process.execPath,['scripts/prepare-editorial.cjs']);}
 })().catch(e=>{console.error(e);process.exitCode=1;});

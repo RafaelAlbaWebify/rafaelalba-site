@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/prepare-hero.cjs && next dev --webpack -p 3000",
-    "build": "node scripts/prepare-hero.cjs && next build",
+    "build": "node scripts/prepare-hero.cjs && node scripts/prepare-editorial.cjs && next build",
     "start": "npm run preview:static",
     "lint": "eslint .",
-    "export": "node scripts/prepare-hero.cjs && next build",
+    "export": "node scripts/prepare-hero.cjs && node scripts/prepare-editorial.cjs && next build",
     "preview:static": "python -m http.server 4000 --directory out"
   },
   "dependencies": {
