@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import {SiteHeader,SiteFooter} from "@/components/site-shell";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -67,7 +68,7 @@ export default function RootLayout({
       <body
         className={`${cormorant.variable} ${dmSans.variable} ${geistMono.variable} antialiased bg-white text-charcoal`}
       >
-        {children}
+        <div className="min-h-screen flex flex-col"><SiteHeader/><div className="flex-1">{children}</div><SiteFooter/></div>
       </body>
     </html>
   );
