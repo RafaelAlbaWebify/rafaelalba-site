@@ -73,6 +73,7 @@ jobs:
       - name: Editorial fixture checks (after baseline Lighthouse)
         run: |
           export NODE_PATH="$RUNNER_TEMP/web-qa/node_modules"
+          node scripts/editorial-qa.cjs --release
           node scripts/editorial-qa.cjs
           npm run build -- --webpack
       - uses: actions/upload-artifact@v4
