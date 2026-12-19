@@ -59,7 +59,7 @@ jobs:
       - name: Capture desktop and mobile screenshots
         run: |
           mkdir -p screenshots
-          python3 -m http.server 4000 --directory out > /tmp/portfolio-http.log 2>&1 &
+          python3 -m http.server 4000 --bind 127.0.0.1 --directory out > /tmp/portfolio-http.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
           for i in 1 2 3 4 5; do curl -fsS http://localhost:4000/ >/dev/null && break || sleep 1; done
@@ -70,6 +70,12 @@ jobs:
           LH="$RUNNER_TEMP/web-qa/node_modules/.bin/lighthouse"
           "$LH" http://localhost:4000/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=screenshots/lighthouse-mobile.json --only-categories=performance,accessibility,best-practices,seo --quiet
           "$LH" http://localhost:4000/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=json --output-path=screenshots/lighthouse-desktop.json --only-categories=performance,accessibility,best-practices,seo --quiet
+      - name: Editorial fixture checks (after baseline Lighthouse)
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/web-qa/node_modules"
+          node scripts/editorial-qa.cjs --release
+          node scripts/editorial-qa.cjs
+          npm run build -- --webpack
       - uses: actions/upload-artifact@v4
         if: always()
         with:

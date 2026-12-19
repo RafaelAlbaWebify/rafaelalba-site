@@ -1,0 +1,3 @@
+# Editorial release workflow
+Keep unpublished text and assets in a private workspace outside public Git. A public PR is public even with noindex. The first SCRUD candidate was already exposed in Git history; removal from the current tree cannot undo that.
+Only after explicit editorial release approval, add the article JSON and assets, import it into the registry, set releaseApproved: true and the actual publication date. All routes, listing and sitemap consume the filtered registry. Preview privately using a local disposable checkout with synthetic fixtures or approved private content. Never push preview content. Run build and article QA before merge. No automatic release.
