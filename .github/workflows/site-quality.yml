@@ -66,6 +66,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/web-qa/node_modules"
           export WEB_QA_AXE=1
           node scripts/visual-qa.cjs
+          node scripts/editorial-qa.cjs
           export CHROME_PATH="$(node -p 'require("playwright").chromium.executablePath()')"
           LH="$RUNNER_TEMP/web-qa/node_modules/.bin/lighthouse"
           "$LH" http://localhost:4000/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=screenshots/lighthouse-mobile.json --only-categories=performance,accessibility,best-practices,seo --quiet
